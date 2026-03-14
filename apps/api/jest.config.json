@@ -1,0 +1,21 @@
+{
+  "testEnvironment": "node",
+  "testMatch": ["**/__tests__/**/*.test.ts"],
+  "moduleFileExtensions": ["ts", "js", "json"],
+  "moduleNameMapper": {
+    "^@ai2/plugin-runtime$": "<rootDir>/../../packages/plugin-runtime/src/index.ts",
+    "^@ai2/llm$": "<rootDir>/../../packages/llm/src/index.ts",
+    "^@ai2/workflow$": "<rootDir>/../../packages/workflow/src/index.ts"
+  },
+  "transform": {
+    "^.+\\.ts$": ["ts-jest", {
+      "tsconfig": {
+        "paths": {
+          "@ai2/plugin-runtime": ["../../packages/plugin-runtime/src/index.ts"],
+          "@ai2/llm": ["../../packages/llm/src/index.ts"],
+          "@ai2/workflow": ["../../packages/workflow/src/index.ts"]
+        }
+      }
+    }]
+  }
+}

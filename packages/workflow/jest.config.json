@@ -1,0 +1,19 @@
+{
+  "testEnvironment": "node",
+  "testMatch": ["**/__tests__/**/*.test.ts"],
+  "moduleFileExtensions": ["ts", "js", "json"],
+  "moduleNameMapper": {
+    "^@ai2/llm$": "<rootDir>/../llm/src/index.ts",
+    "^@ai2/plugin-runtime$": "<rootDir>/../plugin-runtime/src/index.ts"
+  },
+  "transform": {
+    "^.+\\.ts$": ["ts-jest", {
+      "tsconfig": {
+        "paths": {
+          "@ai2/llm": ["../llm/src/index.ts"],
+          "@ai2/plugin-runtime": ["../plugin-runtime/src/index.ts"]
+        }
+      }
+    }]
+  }
+}
